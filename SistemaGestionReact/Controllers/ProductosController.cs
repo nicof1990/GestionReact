@@ -28,7 +28,7 @@ namespace SistemaGestionReact.Controllers
             return Ok(producto);
         }
         [HttpGet("{id}")]
-        public async Task<ActionResult<Producto>> Get(int id)
+        public async Task<ActionResult<Producto>> Get(Guid id)
         {
             var producto = await _context.Productos.FindAsync(id);
             if (producto == null)
@@ -37,5 +37,23 @@ namespace SistemaGestionReact.Controllers
             }
             return Ok(producto);
         }
+        [HttpPut("{id}")]
+        public async Task<ActionResult<Producto>> Put(Guid id, Producto producto)
+        {
+            var existingProducto = await _context.Productos.FindAsync(id);
+            if (existingProducto == null)
+            {
+                return NotFound();
+            }
+
+            existingProducto.Nombre = producto.Nombre;
+            existingProducto.Precio = producto.Precio;
+            existingProducto.Activo = producto.Activo;
+
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+
     }
 }
